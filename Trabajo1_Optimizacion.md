@@ -449,7 +449,7 @@ Para construir la matriz de costos se usaron Nominatim (OpenStreetMap contributo
 |---|---|---|
 | Vehículo | Dacia Duster 1.3 TCe 130 CV 4x2 (2019–2024), gasolina | Vehículo de referencia para el consumo usado |
 | Consumo mixto $$\gamma$$ | 6,5 L/100 km | [Ficha técnica en ZePerfs](https://zeperfs.com/es/fiche9715-dacia-duster-ii-1-3-tce.htm) (ZePerfs, s. f.) |
-| Precio del combustible $$\rho_c$$ | 1,75 EUR/L (gasolina 95) | La media nacional fue de 1,785 EUR/L el 9 de octubre ([Demócrata, 2026](https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/)); se redondeó a 1,75 EUR/L como valor de trabajo |
+| Precio del combustible $$\rho_c$$ | 1,75 EUR/L (gasolina 95) | La media nacional fue de 1,785 EUR/L el 9 de octubre ([Demócrata, 2026](https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/)); se usó 1,75 EUR/L como valor de trabajo, un 2 % por debajo de esa media |
 | Valor de la hora $$v_h$$ | 20 EUR/h | Supuesto, contrastado con datos del INE (2026) en el estudio del valor de la hora |
 
 **Tabla 2.2.** *Hiperparámetros configurados para el algoritmo de Colonia de Hormigas (ACO).*
