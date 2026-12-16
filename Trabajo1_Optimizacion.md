@@ -6,10 +6,10 @@ permalink: /trabajo1/
 # Trabajo 1 – Optimización numérica, metaheurística y combinatoria
 
 **Presentado por:**
-Santiago Jimenez Henao
-Catalina Arango Sierra
-Sara Castano Montoya
-Juan Diego Cifuentes
+<br>Santiago Jimenez Henao
+<br>Catalina Arango Sierra
+<br>Sara Castano Montoya
+<br>Juan Diego Cifuentes
 
 **Profesor:** Juan David Ospina Arango
 
@@ -17,8 +17,8 @@ Juan Diego Cifuentes
 
 Martes 13 de Octubre de 2026
 
-**Universidad Nacional de Colombia**
-**Facultad de Minas**
+**Universidad Nacional de Colombia**<br>
+**Facultad de Minas**<br>
 **Redes Neuronales y Algoritmos Bioinspirados - 2026-02**
 
 ---
@@ -42,6 +42,8 @@ Martes 13 de Octubre de 2026
   - Fundamentación Matemática Parte 2
   - Fuentes de información
   - Resultados
+  - Estudio del valor de la hora
+  - Ruta para el vendedor
   - Uso de Inteligencia Artificial y Cacería de la Alucinación P2
 - Referencias
 
@@ -49,7 +51,7 @@ Martes 13 de Octubre de 2026
 
 ## Enlace Repositorio Git
 
-<https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados.git>
+<https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/tree/main/Trabajo_1>
 
 ---
 
@@ -68,17 +70,17 @@ Martes 13 de Octubre de 2026
 
 Se compararon Rosenbrock y Rastrigin en 2D y 3D con cinco métodos: descenso por gradiente de paso fijo, descenso con backtracking, algoritmo genético (GA), enjambre de partículas (PSO) y evolución diferencial (DE). Se ejecutaron 30 corridas por configuración - 20 configuraciones en total - con semillas distintas entre corridas y semillas emparejadas entre métodos para que compartieran los puntos iniciales o las poblaciones iniciales correspondientes.
 
-La métrica de éxito fue $f(x_{\text{final}}) - f^* \leq 10^{-4}$ con $f^* = 0$ para ambas funciones. El presupuesto por corrida fue de $50.000\,n$ evaluaciones equivalentes: 100.000 en 2D y 150.000 en 3D.
+La métrica de éxito fue $$f(x_{\text{final}}) - f^* \leq 10^{-4}$$ con $$f^* = 0$$ para ambas funciones. El presupuesto por corrida fue de $$50.000\,n$$ evaluaciones equivalentes: 100.000 en 2D y 150.000 en 3D.
 
 Cada algoritmo contabiliza por separado sus llamadas a la función y al gradiente. Para comparar métodos basados en gradiente con métodos de caja negra se usó:
 
 $$\text{evaluaciones equivalentes} = n_f + 2n \cdot n_{\nabla f}.$$
 
-La equivalencia cobra una evaluación de gradiente como $2n$ evaluaciones de $f$, el costo de aproximarla mediante diferencias centrales en $n$ dimensiones. Es una regla conservadora para el gradiente, pues en estos experimentos se dispone de gradientes analíticos. Por eso también se reportan $n_f$ y $n_{\nabla f}$ por separado. El backtracking cuenta las evaluaciones de $f$ que usa para probar pasos; el descenso de paso fijo no cuenta las evaluaciones de $f$ que solo se usan para registrar la curva. La malla de fondo de las animaciones tampoco se contabiliza.
+La equivalencia cobra una evaluación de gradiente como $$2n$$ evaluaciones de $$f$$, el costo de aproximarla mediante diferencias centrales en $$n$$ dimensiones. Es una regla conservadora para el gradiente, pues en estos experimentos se dispone de gradientes analíticos y, con diferenciación automática en modo inverso, el costo de un gradiente sería un múltiplo pequeño del costo de $$f$$ (Griewank y Walther, 2008). Por eso también se reportan $$n_f$$ y $$n_{\nabla f}$$ por separado. El backtracking cuenta las evaluaciones de $$f$$ que usa para probar pasos; el descenso de paso fijo no cuenta las evaluaciones de $$f$$ que solo se usan para registrar la curva. La malla de fondo de las animaciones tampoco se contabiliza.
 
 ### Resultados de los Experimentos
 
-La tabla resume los valores finales $f(x_{\text{final}}) - f^*$ de las 30 corridas. "Media ± DE" muestra la media y la desviación estándar muestral; "mejor" y "peor" son el mínimo y el máximo observados. Los pares de evaluaciones indican los promedios de llamadas a $f$ / $\nabla f$ por corrida.
+Las tablas resumen 30 corridas por configuración. Media, desviación estándar (muestral), mejor y peor se refieren al valor final $$f(x_{\text{final}}) - f^*$$. "Eval. f", "Eval. ∇f" y "Eval. equiv." son promedios por corrida hasta que el método se detuvo. "Hasta el umbral" es la mediana, entre las corridas exitosas, de las evaluaciones equivalentes gastadas al cruzar por primera vez el umbral de éxito.
 
 **Tabla 1.1.** *Resultados de la optimización de la función Rosenbrock en dos y tres dimensiones utilizando descenso por gradiente, algoritmos evolutivos, PSO y evolución diferencial*
 
@@ -142,18 +144,25 @@ La tabla resume los valores finales $f(x_{\text{final}}) - f^*$ de las 30 corrid
 
 ### Visualización
 
-- <https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/blob/main/Parte1/resultados/optimizacion_rastrigin_2d.gif>
-- <https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/blob/main/Parte1/resultados/optimizacion_rosenbrock_2d.gif>
+Cada animación muestra los cinco métodos en 2D avanzando al mismo ritmo de evaluaciones equivalentes. Se anima la corrida 0, sin escogerla.
+
+**Animación 1.1.** *Optimización de Rosenbrock en 2D*
+
+![Animación de los cinco métodos optimizando la función de Rosenbrock en 2D.]({{ "/assets/images/optimizacion_rosenbrock_2d.gif" | relative_url }})
+
+**Animación 1.2.** *Optimización de Rastrigin en 2D*
+
+![Animación de los cinco métodos optimizando la función de Rastrigin en 2D.]({{ "/assets/images/optimizacion_rastrigin_2d.gif" | relative_url }})
 
 ### Discusión
 
-**Rosenbrock - un mínimo, pero un valle difícil.** La función tiene un único mínimo global, aunque no es globalmente convexa. Cerca del óptimo es localmente convexa, pero su valle curvo y estrecho produce mal condicionamiento: $\kappa$ es aproximadamente 2 508 en 2D y 2 950 en 3D. El gradiente fue muy fiable: ambos descensos tuvieron 100 % de éxito y valores finales muy pequeños. Sin embargo, el paso fijo necesitó una mediana de 34 276 evaluaciones equivalentes en 2D y 45 306 en 3D para cruzar el umbral. El backtracking lo hizo con 20 808 y 32 102, respectivamente.
+**Rosenbrock - un mínimo, pero un valle difícil.** La función tiene un único mínimo global (Rosenbrock, 1960), aunque no es globalmente convexa. Cerca del óptimo es localmente convexa, pero su valle curvo y estrecho produce mal condicionamiento: $$\kappa$$ es aproximadamente 2 508 en 2D y 2 950 en 3D. El gradiente fue muy fiable: ambos descensos tuvieron 100 % de éxito y valores finales muy pequeños. Sin embargo, el paso fijo necesitó una mediana de 34 276 evaluaciones equivalentes en 2D y 45 306 en 3D para cruzar el umbral. El backtracking lo hizo con 20 808 y 32 102, respectivamente.
 
 DE y PSO también alcanzaron el umbral en todas las corridas 2D; sus medianas fueron menores: 1 120 y 1 780 evaluaciones equivalentes. En 3D, PSO tuvo 100 % de éxito y una mediana de 26 010; DE usó 3 660 hasta el umbral, pero falló en 2 de 30 corridas. GA fue menos fiable - 63.3 % de éxito en 2D y 6.7 % en 3D -, mostrando que no todos los métodos heurísticos se adaptan bien al valle estrecho.
 
-**Rastrigin - cuencas bien condicionadas, muchas soluciones locales.** Rastrigin es globalmente no convexa y multimodal, con 121 mínimos locales en 2D y 1 331 en 3D dentro del dominio estudiado. Cada cuenca es aproximadamente redonda y está bien condicionada localmente ($\kappa \approx 1$), por lo que el gradiente converge rápido una vez dentro de ella. El problema es llegar a la cuenca correcta: en las 30 corridas principales, ninguno de los descensos alcanzó el umbral; el mínimo local más bajo no global tiene valor cercano a 0.995. Un experimento adicional de 10 000 inicializaciones estimó para el descenso de paso fijo una probabilidad de éxito de 0.94 % en 2D y 0.09 % en 3D. En cambio, GA, PSO y DE lograron 100 % de éxito en ambas dimensiones, con medianas de 994–2 120 evaluaciones equivalentes en 2D y 2 436–6 900 en 3D.
+**Rastrigin - cuencas bien condicionadas, muchas soluciones locales.** Rastrigin es globalmente no convexa y multimodal, con 121 mínimos locales en 2D y 1 331 en 3D dentro del dominio estudiado. Cada cuenca es aproximadamente redonda y está bien condicionada localmente ($$\kappa \approx 1$$), por lo que el gradiente converge rápido una vez dentro de ella. El problema es llegar a la cuenca correcta: en las 30 corridas principales, ninguno de los descensos alcanzó el umbral; el mínimo local más bajo no global tiene valor cercano a 0.995. Un experimento adicional de 10 000 inicializaciones estimó para el descenso de paso fijo una probabilidad de éxito de 0.94 % en 2D y 0.09 % en 3D. En cambio, GA, PSO y DE lograron 100 % de éxito en ambas dimensiones, con medianas de 994–2 120 evaluaciones equivalentes en 2D y 2 436–6 900 en 3D.
 
-**Balance.** El gradiente aportó precisión y confiabilidad en el caso de un único mínimo, pero pagó el costo del condicionamiento de Rosenbrock y no escapó de los mínimos locales de Rastrigin. Los heurísticos aportaron exploración global y fueron más eficientes en estas pruebas, sobre todo en Rastrigin; a cambio, su éxito no es garantizado, como muestran los resultados de DE y GA en Rosenbrock 3D. La comparación también depende del precio atribuido al gradiente: si se contara cada gradiente como una sola evaluación de $f$, en Rosenbrock 3D el paso fijo superaría a PSO, aunque DE seguiría usando menos evaluaciones para cruzar el umbral.
+**Balance.** El gradiente aportó precisión y confiabilidad en el caso de un único mínimo, pero pagó el costo del condicionamiento de Rosenbrock y no escapó de los mínimos locales de Rastrigin. Los heurísticos aportaron exploración global y fueron más eficientes en estas pruebas, sobre todo en Rastrigin; a cambio, su éxito no es garantizado, como muestran los resultados de DE y GA en Rosenbrock 3D. La comparación también depende del precio atribuido al gradiente: si se contara cada gradiente como una sola evaluación de $$f$$, en Rosenbrock 3D el paso fijo superaría a PSO, aunque DE seguiría usando menos evaluaciones para cruzar el umbral.
 
 ---
 
@@ -161,69 +170,95 @@ DE y PSO también alcanzaron el umbral en todas las corridas 2D; sus medianas fu
 
 ### Función de Rosenbrock
 
-La función de Rosenbrock es una función no convexa utilizada como problema de prueba del rendimiento para algoritmos de optimización que se introdujo por Howard H. Rosenbrock en 1960. Es también conocida como Rosenbrock la función del valle o la función del plátano.
+Rosenbrock (1960) planteó esta función, conocida también como función del valle o del plátano, para poner a prueba métodos de optimización. Su dificultad está en la forma: llegar al valle parabólico es fácil, pero avanzar por él hasta el mínimo es lento porque es largo, estrecho y casi plano.
 
-El mínimo global está dentro de un valle plano, largo, estrecho y de forma parabólica. Encontrar el valle es trivial. Sin embargo, converger al mínimo global es difícil.
+En dos dimensiones se escribe
 
-La función está definida por:
+$$f(x, y) = (a - x)^2 + b(y - x^2)^2,$$
 
-$$f(x, y) = (a - x)^2 + b(y - x^2)^2$$
+con mínimo global en $$(a, a^2)$$, donde $$f = 0$$. Se usan los valores habituales $$a = 1$$ y $$b = 100$$. Para $$n$$ dimensiones implementamos la forma encadenada (Shang y Qiu, 2006):
 
-Tiene un mínimo global en $(x, y) = (a, a^2)$, donde $f(x, y) = 0$. Generalmente $a = 1$ y $b = 100$. Sólo en el caso trivial de $a = 0$ la función es simétrica y el mínimo está en el origen.
+$$f(\mathbf{x}) = \sum_{i=1}^{n-1} \left[ 100\,(x_{i+1} - x_i^2)^2 + (1 - x_i)^2 \right], \qquad x_i \in [-2.048,\ 2.048],$$
+
+cuyo mínimo global es $$\mathbf{x}^* = (1, \ldots, 1)$$. Para $$n$$ entre 4 y 30 esta forma tiene además un mínimo local (Shang y Qiu, 2006); nuestros experimentos solo usan $$n = 2$$ y $$n = 3$$.
 
 ### Función de Rastrigin
 
-En optimización matemática, la función de Rastrigin es una función no convexa que se utiliza como problema de prueba de rendimiento para algoritmos de optimización. Es un ejemplo típico de función multimodal no lineal. Fue propuesta por primera vez en 1974 por Rastrigin como una función bidimensional y ha sido generalizada por Rudolph. La versión generalizada fue popularizada por Hoffmeister y Bäck y Mühlenbein et al. Encontrar el mínimo de esta función es un problema bastante difícil debido a su gran espacio de búsqueda y su gran número de mínimos locales.
+La función de Rastrigin se atribuye a Rastrigin (1974), en su versión de dos variables, y su forma para $$n$$ variables se difundió como problema de prueba con trabajos como el de Mühlenbein et al. (1991). Combina un paraboloide con un término coseno que crea una rejilla de mínimos locales, por lo que sirve para evaluar la capacidad de un método de escapar de ellos. Está definida por
 
-En un $n$-dominio dimensional que se define por:
+$$f(\mathbf{x}) = An + \sum_{i=1}^{n} \left[ x_i^2 - A\cos(2\pi x_i) \right], \qquad x_i \in [-5.12,\ 5.12],$$
 
-$$f(\mathbf{x}) = An + \sum_{i=1}^{n} \left[ x_i^2 - A\cos(2\pi x_i) \right]$$
-
-donde $A = 10$ y $x_i \in [-5.12, 5.12]$. Hay muchos extremos:
-
-El mínimo global se encuentra en $x = 0$ donde $f(x) = 0$.
-El valor máximo de la función para $x_i \in [-5.12, 5.12]$ está ubicado en $x = (\pm 4.52299366\ldots, \ldots, \pm 4.52299366\ldots)$:
-
-| Número de dimensiones | Valor máximo en ± 4.52299366 |
-|---|---|
-| 1 | 40.35329019 |
-| 2 | 80.70658039 |
-| 3 | 121.0598706 |
-| 4 | 161.4131608 |
-| 5 | 201.7664509 |
-| 6 | 242.1197412 |
-| 7 | 282.4730314 |
-| 8 | 322.8263216 |
-| 9 | 363.1796117 |
+con $$A = 10$$. El mínimo global es $$\mathbf{x}^* = \mathbf{0}$$, con $$f(\mathbf{x}^*) = 0$$. Dentro del dominio, el máximo se alcanza en $$x_i = \pm 4.52299366\ldots$$ y vale aproximadamente $$40.353\,n$$ (80.707 en 2D y 121.060 en 3D).
 
 ### Algoritmos utilizados
 
-Todos buscan el valor más bajo posible de la función, manteniéndose dentro de los límites definidos para las variables. La diferencia principal es cómo eligen el siguiente punto que van a probar.
+Todos resuelven $$\min f(\mathbf{x})$$ con $$\mathbf{x} \in D = [l, u]^n$$. En lo que sigue, $$\Pi_D$$ denota la proyección (recorte) sobre $$D$$ y $$m = 20n$$ es el tamaño de población de los tres métodos heurísticos. Los valores de los parámetros son los de `config.yaml` en el repositorio.
 
-**Descenso por gradiente con paso fijo**
-Empieza desde un punto y consulta el gradiente, que indica hacia dónde aumenta más la función. El algoritmo se mueve en la dirección contraria para reducirla. En cada paso usa siempre el mismo tamaño de movimiento. En estos experimentos fue más pequeño para Rosenbrock y algo mayor para Rastrigin. Si un movimiento sale del dominio permitido, se ajusta al borde. Se detiene cuando los cambios son suficientemente pequeños o cuando se agota el presupuesto.
+#### Descenso por gradiente con paso fijo
 
-**Descenso por gradiente con búsqueda de paso (backtracking)**
-También usa el gradiente para elegir la dirección de descenso, pero no fija de antemano cuánto avanzar. Prueba un paso y comprueba si reduce la función lo suficiente. Si no, lo hace más pequeño y vuelve a probar. Cuando encuentra un paso aceptable, actualiza el punto y continúa. Al igual que el método anterior, respeta los límites del dominio y se detiene al alcanzar la tolerancia o el presupuesto.
+Desde un punto inicial uniforme en $$D$$, avanza en la dirección contraria al gradiente con un paso constante (Ospina Arango y Zapata Rincón, 2026a):
 
-**Algoritmo genético (GA)**
-Mantiene un grupo de soluciones candidatas, llamado población. En cada generación:
+$$\mathbf{x}_{k+1} = \Pi_D\!\left( \mathbf{x}_k - \alpha \nabla f(\mathbf{x}_k) \right),$$
 
-1. Elige padres mediante torneos: toma algunos candidatos al azar y selecciona el de mejor resultado.
-2. Combina pares de padres para producir hijos. En cada variable, el hijo puede tomar valores dentro de un intervalo que incluye los valores de sus padres y una extensión alrededor de ellos.
-3. Cambia aleatoriamente algunas variables de los hijos, añadiendo pequeñas perturbaciones.
-4. Conserva las mejores soluciones de la generación anterior y las combina con los hijos.
+con $$\alpha = 10^{-3}$$ para Rosenbrock y $$\alpha = 2.5 \times 10^{-3}$$ para Rastrigin. Se detiene cuando la norma del gradiente proyectado cumple
 
-Los hijos que quedan fuera de los límites permitidos se recortan al borde. El proceso se detiene si el mejor resultado deja de mejorar durante muchas generaciones o si se termina el presupuesto.
+$$\frac{1}{\alpha} \left\Vert \mathbf{x}_{k+1} - \mathbf{x}_k \right\Vert_2 < 10^{-6}$$
 
-**Optimización por enjambre de partículas (PSO)**
-También trabaja con una población, pero cada candidato es una partícula que se mueve por el dominio. Cada partícula recuerda su mejor posición anterior y el enjambre recuerda la mejor posición encontrada por cualquiera de ellas. En cada iteración, la velocidad de una partícula se combina con dos tendencias: volver hacia su propia mejor posición y acercarse a la mejor posición del enjambre. Se añade aleatoriedad para que las partículas no sigan exactamente el mismo camino. La velocidad está limitada para evitar saltos demasiado grandes. Si una partícula sale del dominio, se coloca en el borde y se detiene el movimiento en la coordenada que lo sobrepasó.
+o cuando se agota el presupuesto.
 
-**Evolución diferencial (DE)**
-Mantiene una población de soluciones y produce una candidata nueva para cada individuo. Para ello, toma tres soluciones distintas: usa una como base y añade a ella una diferencia entre las otras dos. Esa diferencia determina tanto la dirección como el tamaño del cambio. Después combina la candidata nueva con la solución actual, variable por variable. Finalmente, compara ambas: se conserva la candidata si su resultado es igual o mejor; de lo contrario, se mantiene la solución actual. Los valores que salen del dominio se recortan a sus límites.
+#### Descenso por gradiente con backtracking
 
-**Diferencia general**
-Los dos descensos por gradiente siguen la información local de la pendiente. GA, PSO y DE no usan esa información: prueban y combinan soluciones para explorar el dominio. Por eso el gradiente puede ser muy eficaz cuando su dirección lleva al mínimo buscado, mientras que los métodos heurísticos pueden explorar distintas regiones, aunque no garantizan encontrar el mejor resultado en todas las corridas.
+Usa la misma dirección, pero escoge el paso $$\alpha_k$$ reduciéndolo por un factor $$\beta$$ hasta cumplir la condición de Armijo sobre el paso proyectado (Ospina Arango y Zapata Rincón, 2026a):
+
+$$\mathbf{x}^{+}(\alpha) = \Pi_D\!\left( \mathbf{x}_k - \alpha \nabla f(\mathbf{x}_k) \right),$$
+
+$$f\!\left(\mathbf{x}^{+}(\alpha)\right) \le f(\mathbf{x}_k) + c_1 \nabla f(\mathbf{x}_k)^{\top} \left( \mathbf{x}^{+}(\alpha) - \mathbf{x}_k \right),$$
+
+con $$c_1 = 10^{-4}$$ y $$\beta = 0.5$$. Cada iteración empieza probando $$\alpha = \min(1,\ \alpha_{k-1}/\beta)$$ y, mientras la condición no se cumpla, hace $$\alpha \leftarrow \beta\alpha$$.
+
+#### Algoritmo genético con codificación real (GA)
+
+1. **Selección por torneo.** Cada padre es el mejor de 3 individuos tomados al azar.
+2. **Cruce BLX-$$\alpha$$** (Eshelman y Schaffer, 1993), con probabilidad $$0.9$$ y $$\alpha = 0.5$$. Dados los padres $$\mathbf{p}$$ y $$\mathbf{q}$$, cada componente del hijo $$\mathbf{h}$$ se sortea como
+
+   $$h_j \sim U\!\left( \min(p_j, q_j) - \alpha d_j,\ \max(p_j, q_j) + \alpha d_j \right), \qquad d_j = \vert p_j - q_j \vert .$$
+
+   Si no hay cruce, $$\mathbf{h} = \mathbf{p}$$.
+3. **Mutación gaussiana**, componente a componente con probabilidad $$p_m = 0.2$$:
+
+   $$h_j \leftarrow \Pi_D\!\left( h_j + b_j \varepsilon_j \right), \qquad b_j \sim \text{Bernoulli}(p_m), \quad \varepsilon_j \sim \mathcal{N}\!\left(0,\ (0.1\,(u - l))^2\right).$$
+
+4. **Elitismo.** La nueva población está formada por el $$10\,\%$$ mejor de la anterior más los hijos.
+
+#### Optimización por enjambre de partículas (PSO)
+
+Cada partícula $$i$$ tiene posición $$\mathbf{x}_i$$, velocidad $$\mathbf{v}_i$$ y recuerda su mejor posición $$\mathbf{b}_i$$; el enjambre recuerda la mejor posición global $$\mathbf{g}$$ (Ospina Arango y Zapata Rincón, 2026b):
+
+$$\mathbf{v}_i^{t+1} = \text{clip}\!\left( w\,\mathbf{v}_i^{t} + c_1\,\mathbf{r}_1 \odot (\mathbf{b}_i - \mathbf{x}_i^{t}) + c_2\,\mathbf{r}_2 \odot (\mathbf{g} - \mathbf{x}_i^{t}),\ -v_{\max},\ v_{\max} \right),$$
+
+$$\mathbf{x}_i^{t+1} = \Pi_D\!\left( \mathbf{x}_i^{t} + \mathbf{v}_i^{t+1} \right),$$
+
+donde $$\mathbf{r}_1, \mathbf{r}_2 \sim U(0,1)^n$$, $$\odot$$ es el producto componente a componente, $$w = 0.729$$, $$c_1 = c_2 = 1.494$$ (Clerc y Kennedy, 2002) y $$v_{\max} = 0.5\,(u - l)/2$$. Si una componente se sale de $$D$$, se ubica en el borde y su velocidad se pone en cero.
+
+#### Evolución diferencial (DE/rand/1/bin)
+
+Para cada individuo $$\mathbf{x}_i$$ (Storn y Price, 1997):
+
+- **Mutación**, con índices $$r_1, r_2, r_3$$ distintos entre sí y de $$i$$, y $$F = 0.5$$:
+
+  $$\mathbf{v}_i = \Pi_D\!\left( \mathbf{x}_{r_1} + F\,(\mathbf{x}_{r_2} - \mathbf{x}_{r_3}) \right).$$
+
+- **Cruce binomial**, con $$CR = 0.9$$ y $$j_{\text{rand}}$$ una componente escogida al azar:
+
+  $$u_{ij} = \begin{cases} v_{ij} & \text{si } \text{rand}_j < CR \text{ o } j = j_{\text{rand}}, \\ x_{ij} & \text{en otro caso.} \end{cases}$$
+
+- **Selección** uno a uno:
+
+  $$\mathbf{x}_i \leftarrow \begin{cases} \mathbf{u}_i & \text{si } f(\mathbf{u}_i) \le f(\mathbf{x}_i), \\ \mathbf{x}_i & \text{en otro caso.} \end{cases}$$
+
+#### Criterio de parada de los métodos heurísticos
+
+GA, PSO y DE se detienen cuando el mejor valor no mejora más de $$10^{-10}$$ durante 100 generaciones seguidas, o cuando se agota el presupuesto.
 
 ---
 
@@ -257,44 +292,7 @@ Los dos descensos por gradiente siguen la información local de la pendiente. GA
 >
 > Todo esto haz que quede en la carpeta llamada Parte1"
 
-### Respuestas al prompt
-
-> Con las funciones y optimizadores ya implementados, ahora haré una corrida piloto para verificar gradientes y calibrar paso, presupuesto y criterio de parada antes de lanzar el experimento completo de 30 corridas.
->
-> ////////////////////////////////////////////////////////////////////////////
->
-> El experimento completo ya está corriendo en segundo plano (30 corridas × 2 funciones × 2 dimensiones × 5 métodos, más las figuras y los GIF); tarda unos minutos. Cuando termine reviso las figuras y los GIF, y escribo el informe README_P1.md con las tablas y la discusión.
->
-> ////////////////////////////////////////////////////////////////////////////
->
-> El experimento terminó bien y las dos figuras estáticas quedaron correctas; estoy puliendo los GIF (el fondo de Rastrigin quedaba demasiado cargado y pesaban 7–9 MB) y luego escribo el informe.
->
-> ////////////////////////////////////////////////////////////////////////////
->
-> Encontré un warning pendiente: el cálculo de la mediana sobre configuraciones sin corridas exitosas. Lo corrijo y vuelvo a ejecutar todo para generar los resultados finales.
->
-> ////////////////////////////////////////////////////////////////////////////
->
-> Escrito para: el profesor y el monitor del curso, que son quienes van a calificar el informe.
-> La Parte 1 quedó completa en Parte1/: código, resultados de las 30 corridas, figuras, dos GIF y el informe con la discusión en README_P1.md. python main.py corre sin advertencias en unos dos minutos y medio, y dos ejecuciones seguidas dieron estadísticas idénticas.
->
-> **Funciones elegidas**
-> Elegí Rosenbrock y Rastrigin. Goldstein-Price y seis jorobas de camello solo existen en 2D, así que no permiten el caso 3D. Entre las cuatro restantes, estas dos son las más simples y cada una aísla una dificultad distinta: Rosenbrock tiene un solo mínimo pero está mal condicionada (κ ≈ 2 500), y Rastrigin tiene 121 mínimos locales en 2D y 1 331 en 3D, cada uno bien condicionado.
->
-> **Resultados principales**
-> Éxito significa terminar con f − f* ≤ 10⁻⁴; las evaluaciones son la mediana de evaluaciones equivalentes hasta cruzar ese umbral.
->
-> ////////////////////////////////////////////////////////////////////////////
->
-> **Gradiente:** fiable y preciso con un solo mínimo, pero lento por el condicionamiento. En Rastrigin converge en 8 gradientes, siempre a un mínimo local.
-> **Heurísticos:** PSO y DE encuentran el mínimo global de Rastrigin siempre y son más baratos en Rosenbrock, pero sin garantías (DE falló 2 de 30 en Rosenbrock 3D; GA casi todas).
->
-> **Decisiones que tomé y puedes cambiar en config.yaml**
-> **Equivalencia:** un gradiente se cobra como 2n evaluaciones de f (diferencias centrales). Es desfavorable para el gradiente; el informe también revisa qué cambia si se cobra como 1.
-> **Presupuesto:** 50 000·n evaluaciones equivalentes por corrida, igual para todos los métodos.
-> **Dos variantes de gradiente:** paso fijo y backtracking (Armijo), las dos de las notas de clase. Ambas proyectan sobre el dominio para buscar en la misma región que los heurísticos.
-> **Hiperparámetros de los heurísticos:** valores estándar de la literatura, sin sintonizar por función. La paciencia de parada (100 generaciones) sí la fijé con una prueba piloto.
-> **GIF:** uno por función en 2D, con los cinco métodos avanzando al mismo ritmo de evaluaciones equivalentes. Es la corrida 0, sin escogerla.
+A partir de este prompt, la IA generó el código de la Parte 1, corrió el experimento de 30 corridas, produjo las figuras y los GIF, y redactó un borrador del informe con su lista de referencias (`Trabajo_1/Parte1/README_P1.md` en el repositorio).
 
 ### Prompt B
 
@@ -308,28 +306,19 @@ Los dos descensos por gradiente siguen la información local de la pendiente. GA
 
 > «en base a lo que hiciste del archivo parte 1 , resuelve esto:» seguido del enunciado del punto 5.
 
-### Hallazgo 1 — Bibliografía: una cita que no respalda la afirmación
+### Hallazgo: una cita que no respalda la afirmación
 
-**El prompt utilizado:** Prompt A para el informe y Prompt B para la lista de referencias.
+**Prompts.** El A para el informe, el B para la lista de referencias, el C para revisar los DOI y el D para hacer la cacería.
 
-**La parte relevante de la respuesta de la IA:** En README_P1.md, línea 13, la IA escribió: «Un solo mínimo para n = 2 y 3 (Kok y Sandrock, 2009), en el fondo de un valle curvo y estrecho: mal condicionada». Cuando le pedimos las referencias en APA, repitió: «(Kok y Sandrock, 2009) Que Rosenbrock tiene un solo mínimo para n = 2 y n = 3». En esa misma respuesta reconoció: «Las cinco publicadas las cité de memoria, sin abrir los documentos».
+**Qué hizo la IA.** En el borrador de `README_P1.md` afirmó que Rosenbrock tiene un solo mínimo para $$n = 2$$ y $$n = 3$$, y le atribuyó esa afirmación a Kok y Sandrock (2009). Al pedirle las referencias, reconoció que había citado de memoria, sin abrir los artículos.
 
-**Cómo sospechamos que había un error:**
-Primero creímos que los enlaces DOI no funcionaban y se lo dijimos a la IA (Prompt C). La IA comprobó que los cinco DOI sí resolvían y que los metadatos coincidían. Un DOI válido solo prueba que el artículo existe, no que diga lo que se le atribuye. Además, la IA había admitido que citó de memoria. Por eso, al pedirle la cacería de alucinaciones (Prompt D), la IA comparó cada afirmación con el resumen de su fuente. Así apareció este error.
+**Cómo lo sospechamos.** Al probar los enlaces DOI dudamos de la bibliografía. Los DOI sí resolvían, pero eso solo demuestra que el artículo existe, no que diga lo que se le atribuye.
 
-**La evidencia que lo demuestra:**
-El resumen de Kok y Sandrock (2009), que la IA consultó en el repositorio de la Universidad de Pretoria, habla de dos variantes de la función. De la primera dice que «is shown to possess a single stationary point, the global minimum». De la segunda, que «has numerous stationary points for high dimensionality» y que «For dimensions up to 100, only two local minimizers are found». No menciona n = 3.
+**Evidencia.** El resumen de Kok y Sandrock (2009) se puede leer en el [repositorio de la Universidad de Pretoria](https://repository.up.ac.za/handle/2263/13845). Analiza dos variantes de la función extendida y no establece el resultado para $$n = 3$$ que se le había atribuido. La fuente que corresponde para el número de mínimos de la forma encadenada es [Shang y Qiu (2006)](https://doi.org/10.1162/evco.2006.14.1.119).
 
-**La corrección:**
-Quitamos la atribución a Kok y Sandrock, respaldamos la afirmación con el experimento y citamos a Shang y Qiu (2006) solo para el segundo mínimo en n = 4 a 30. (Propuesta; todavía no está aplicada en el README.)
+**Corrección.** Se eliminó la atribución a Kok y Sandrock para $$n = 2$$ y $$n = 3$$, y en este informe se cita a Shang y Qiu (2006) (sección *Función de Rosenbrock*). El borrador `README_P1.md` se conserva en el repositorio del código tal como se ejecutó.
 
-**La lección aprendida:** Aprendimos que verificar una cita tiene dos pasos: que el DOI resuelva y que la fuente diga lo que se le atribuye, al menos en el resumen. Cuando una propiedad se puede comprobar con un experimento barato, ese experimento es mejor respaldo que una cita de memoria.
-
----
-
-- Agregué un experimento que no pediste: 10 000 corridas cortas de gradiente en Rastrigin para medir la probabilidad de caer en la cuenca global (0.94 % en 2D, 0.09 % en 3D). Lo hice porque 0 éxitos en 30 corridas no permite distinguir entre "improbable" e "imposible".
-- Instalé pyyaml en tu Python, porque el main.py lo necesita igual que el de la Parte 2.
-- La verificación de los gradientes analíticos contra diferencias centrales la hice en un script temporal que no quedó en el repositorio; el informe la menciona. No hice commit: Parte1/ aparece como carpeta nueva sin seguimiento en git.
+**Lección aprendida.** Verificar una cita tiene dos pasos: comprobar que la fuente existe y comprobar, leyéndola, que dice lo que se le atribuye. El primero se puede automatizar; el segundo lo debe hacer quien firma el informe.
 
 ---
 
@@ -350,22 +339,22 @@ Esta parte del trabajo compara dos metaheurísticas de naturaleza muy distinta s
 
 Sea un conjunto de N = 47 ciudades, indexadas por i = 1, ..., N. El objetivo es encontrar el recorrido cerrado que visita cada ciudad exactamente una vez y regresa a la ciudad de origen, minimizando el costo total del viaje.
 
-Una solución se representa como una permutación $\pi = (\pi_0, \pi_1, \ldots, \pi_{N-1})$, donde $\pi_i \in \{1, \ldots, N\}$.
+Una solución se representa como una permutación $$\pi = (\pi_0, \pi_1, \ldots, \pi_{N-1})$$, donde $$\pi_i \in \lbrace 1, \ldots, N \rbrace$$.
 
-El costo de ir de la ciudad $i$ a la ciudad $j$ es:
+El costo de ir de la ciudad $$i$$ a la ciudad $$j$$ es:
 
 $$C_{i,j} = \underbrace{v_h \cdot t_{i,j}}_{\text{tiempo}} + \underbrace{p_{i,j}}_{\text{peaje}} + \underbrace{\frac{d_{ij}}{100} \cdot \gamma \cdot \rho_c}_{\text{combustible}}$$
 
-- $v_h$: valor de la hora del vendedor (EUR/h).
-- $t_{ij}$: tiempo de viaje por carretera entre i y j (h).
-- $p_{ij}$: costo de peaje en el trayecto por carretera entre i y j (EUR).
-- $d_{ij}$: distancia por carretera entre i y j (km).
-- $\gamma$ (gamma): consumo homologado del vehículo elegido (L/100 km).
-- $\rho_c$: precio del combustible (EUR/L).
+- $$v_h$$: valor de la hora del vendedor (EUR/h).
+- $$t_{ij}$$: tiempo de viaje por carretera entre i y j (h).
+- $$p_{ij}$$: costo de peaje en el trayecto por carretera entre i y j (EUR).
+- $$d_{ij}$$: distancia por carretera entre i y j (km).
+- $$\gamma$$ (gamma): consumo homologado del vehículo elegido (L/100 km).
+- $$\rho_c$$: precio del combustible (EUR/L).
 
 #### Metodología: colonia de hormigas (ACO)
 
-Ant System clásico. En cada iteración, cada una de las hormigas construye una ruta completa visitando las 47 ciudades sin repetir, eligiendo la siguiente ciudad de forma probabilística.
+Ant System clásico (Dorigo et al., 1996), implementado a partir del material de clase (Ospina Arango, 2020, 2026a). En cada iteración, cada una de las hormigas construye una ruta completa visitando las 47 ciudades sin repetir, eligiendo la siguiente ciudad de forma probabilística.
 
 El atractivo de ir de la ciudad i a la j es el inverso de su costo:
 
@@ -375,23 +364,23 @@ $$\eta_{i,j} = \frac{1}{C_{i,j}}$$
 
 $$p_{i,j}^{k} = \frac{\tau_{ij}^{\alpha} \cdot \eta_{ij}^{\beta}}{\sum_{l \in \text{no visitadas}} \tau_{il}^{\alpha} \cdot \eta_{il}^{\beta}}$$
 
-donde $\tau_{ij}$ es la feromona acumulada en el arco (i, j), $\alpha$ pondera la importancia de la feromona y $\beta$ la del atractivo.
+donde $$\tau_{ij}$$ es la feromona acumulada en el arco (i, j), $$\alpha$$ pondera la importancia de la feromona y $$\beta$$ la del atractivo.
 
 **Actualización de feromona:**
 
 $$\tau_{i,j} \leftarrow (1 - \rho)\,\tau_{i,j} + \sum_{k=1}^{m} \Delta\tau_{i,j}^{k}, \qquad \Delta\tau_{i,j}^{k} = \frac{Q}{L_K}$$
 
-donde $\rho$ es la tasa de evaporación, $L_K$ es el costo total de la ruta de la hormiga k, y Q es una constante de depósito.
+donde $$\rho$$ es la tasa de evaporación, $$L_K$$ es el costo total de la ruta de la hormiga k, y Q es una constante de depósito.
 
 Hiperparámetros: ver Tabla 2.2.
 
 #### Metodología: algoritmo genético (GA)
 
-**1. Planteamiento del Problema**
+**1. Planteamiento del problema**
 
-El objetivo es encontrar la ruta cerrada de costo mínimo que visite exactamente una vez N = 47 ciudades (capitales provinciales peninsulares) y regrese al punto de origen. Dado que es un problema simétrico ($c_{ij} = c_{ji}$ y $c_{ii} = 0$), el número de rutas posibles es $(N-1)!$, lo cual resulta inviable de resolver mediante fuerza bruta.
+El objetivo es encontrar la ruta cerrada de costo mínimo que visite exactamente una vez N = 47 ciudades (capitales provinciales peninsulares) y regrese al punto de origen. Dado que es un problema simétrico ($$c_{ij} = c_{ji}$$ y $$c_{ii} = 0$$), el número de rutas posibles es $$(N-1)!$$, lo cual resulta inviable de resolver mediante fuerza bruta.
 
-**Función de Costo**
+**2. Función de costo**
 
 El costo de ir de la ciudad i a la ciudad j combina tres variables: tiempo de viaje, peajes y consumo de combustible:
 
@@ -410,32 +399,41 @@ Donde:
 
 $$C(\pi) = \sum_{i=0}^{N-2} c_{\pi_i,\,\pi_{i+1}} + c_{\pi_{N-1},\,\pi_0}$$
 
-**Algoritmo Genético (GA)**
+**3. Operadores del algoritmo genético**
 
-*Concepto.* Mantiene una población de soluciones representadas como permutaciones de longitud N. Aplica operadores adaptados que garantizan recorridos válidos sin repetir ni omitir ciudades.
+*Concepto.* Siguiendo el material de clase (Ospina Arango, 2026b), mantiene una población de soluciones representadas como permutaciones de longitud N. Aplica operadores adaptados que garantizan recorridos válidos sin repetir ni omitir ciudades.
 
 *Componentes principales:*
 
 - **Codificación y Evaluación:** Representación mediante permutaciones de las 47 ciudades. La aptitud del individuo es su costo total C(π).
-- **Selección:** Selección por torneo (k individuos al azar), escogiendo la ruta con menor costo para actuar como progenitor.
-- **Cruzamiento (Order Crossover - OX):** Copia un segmento del primer padre y completa las posiciones restantes con las ciudades faltantes del segundo padre, respetando su orden original.
-- **Mutación (Swap):** Intercambia aleatoriamente la posición de dos ciudades con probabilidad $p_m$.
-- **Elitismo:** Los $e$ mejores individuos pasan directamente a la siguiente generación para evitar la pérdida de la mejor ruta encontrada.
+- **Selección por torneo:** se toma al azar un conjunto $$S$$ de $$k = 3$$ rutas y es progenitor la de menor costo:
+
+  $$\pi^{\text{padre}} = \arg\min_{\pi \in S} C(\pi).$$
+
+- **Cruce de orden (OX)**, con probabilidad $$0.9$$: se sortean dos cortes $$a \le b$$, se copia el tramo del padre $$\pi^P$$ y las posiciones restantes se llenan, de izquierda a derecha, con las ciudades que faltan en el orden en que aparecen en la madre $$\pi^M$$:
+
+  $$h_t = \pi^P_t \quad (a \le t < b), \qquad (h_t)_{t \notin [a, b)} = \pi^M \setminus \lbrace \pi^P_a, \ldots, \pi^P_{b-1} \rbrace .$$
+
+- **Mutación por intercambio (swap)**, con probabilidad $$p_m = 0.2$$: se sortean dos posiciones $$r, s$$ y
+
+  $$h_r \leftrightarrow h_s.$$
+
+- **Elitismo:** las $$e = \text{round}(0.1 \cdot 150) = 15$$ mejores rutas pasan sin cambios a la siguiente generación.
 
 **4. Criterio de Parada y Reporte**
 
-Ambos algoritmos ejecutan un número prefijado de iteraciones o generaciones $n_{iter}/n_{generaciones}$. La solución reportada corresponde al mejor recorrido global registrado durante el proceso, desglosado en:
+Ambos algoritmos ejecutan un número prefijado de iteraciones o generaciones $$n_{iter}/n_{generaciones}$$. La solución reportada corresponde al mejor recorrido global registrado durante el proceso, desglosado en:
 
 - Costo total C(π).
 - Desglose individual de costos por tiempo, peajes y combustible.
 
 ### Fuentes de información
 
-Detalla las fuentes y APIs utilizadas para construir la matriz de costos del problema de las 47 capitales de provincia.
+Para construir la matriz de costos se usaron Nominatim (OpenStreetMap contributors, 2026) para las coordenadas, la Table API de OSRM (Project OSRM, s. f.) para tiempos y distancias por carretera y HERE Routing API v8 (HERE Technologies, 2026) para los peajes. Las matrices se simetrizan promediando los dos sentidos de cada trayecto (tiempos y distancias) o consultando un solo sentido (peajes). El procedimiento está en `get_data.py`.
 
 **Tabla 2.1.** *Fuentes de información utilizadas para la construcción de la matriz de costos.*
 
-| Datos | Fuentes | Fecha de consulta |
+| Datos | Fuente | Fecha de consulta |
 |---|---|---|
 | Coordenadas de las 47 capitales | Nominatim (OpenStreetMap) | 10 de octubre de 2026 |
 | Tiempo y distancia por carretera entre ciudades | OSRM Table API (router.project-osrm.org) | 11 de octubre de 2026 |
@@ -443,7 +441,16 @@ Detalla las fuentes y APIs utilizadas para construir la matriz de costos del pro
 
 *Fuente: Elaboración propia a partir de las APIs de Nominatim, OSRM y HERE Routing.*
 
-Se apoyó en herramientas estandarizadas y oficiales para garantizar precisión geoespacial y de enrutamiento: Nominatim (OpenStreetMap) para coordenadas, OSRM Table API para tiempos y distancias por carretera, y HERE Routing API v8 para el cálculo de peajes.
+### Vehículo, precio del combustible y valor de la hora
+
+**Tabla 2.1b.** *Parámetros económicos usados en todas las ejecuciones (`Trabajo_1/Parte2/config.yaml`).*
+
+| Parámetro | Valor | Referencia |
+|---|---|---|
+| Vehículo | Dacia Duster 1.3 TCe 130 CV 4x2 (2019–2024), gasolina | Vehículo de referencia para el consumo usado |
+| Consumo mixto $$\gamma$$ | 6,5 L/100 km | [Ficha técnica en ZePerfs](https://zeperfs.com/es/fiche9715-dacia-duster-ii-1-3-tce.htm) (ZePerfs, s. f.) |
+| Precio del combustible $$\rho_c$$ | 1,75 EUR/L (gasolina 95) | La media nacional fue de 1,785 EUR/L el 9 de octubre ([Demócrata, 2026a](https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/)) y de 1,731 EUR/L el 30 de octubre de 2026 ([Demócrata, 2026b](https://www.democrata.es/economia/precio-gasolina-hoy-30-octubre-2026/)) |
+| Valor de la hora $$v_h$$ | 20 EUR/h | Supuesto, contrastado con datos del INE (2026) en el estudio del valor de la hora |
 
 **Tabla 2.2.** *Hiperparámetros configurados para el algoritmo de Colonia de Hormigas (ACO).*
 
@@ -476,7 +483,7 @@ En la tabla 2.2 se muestra la configuración de los parámetros clave para el al
 
 *Fuente: Elaboración propia.*
 
-En la tabla 2.3 se presentan los parámetros configurados para el algoritmo genético. Se otorgó un mayor presupuesto de generaciones (400 frente a 300 de ACO).
+En la tabla 2.3 se presentan los parámetros configurados para el algoritmo genético. Los dos algoritmos no tienen el mismo presupuesto: ACO evalúa 14 100 rutas (47 hormigas × 300 iteraciones) y GA evalúa 54 150 rutas nuevas (150 iniciales + 135 hijos × 400 generaciones).
 
 ### Resultados
 
@@ -489,7 +496,7 @@ En la tabla 2.3 se presentan los parámetros configurados para el algoritmo gen�
 
 *Fuente: Elaboración propia a partir de las corridas del algoritmo.*
 
-En la tabla 2.4 se compara el desempeño final de ambos algoritmos evaluando costo total, horas, peajes, kilómetros y costo de combustible. Como se observa, ACO superó claramente al GA, encontrando una ruta óptima significativamente más económica (2.491,51 EUR frente a 3.274,27 EUR de GA), recorriendo menos distancia (6.664,2 km frente a 8.655,6 km) y requiriendo menor tiempo de viaje (83,6 horas frente a 106,1 horas).
+En la tabla 2.4 se compara el desempeño final de ambos algoritmos evaluando costo total, horas, peajes, kilómetros y costo de combustible. Como se observa, ACO superó claramente al GA, encontrando una ruta significativamente más económica (2.491,51 EUR frente a 3.274,27 EUR de GA), recorriendo menos distancia (6.664,2 km frente a 8.655,6 km) y requiriendo menor tiempo de viaje (83,6 horas frente a 106,1 horas).
 
 **Figura 2.1.** *Curvas de convergencia del costo mínimo encontrado por iteración o generación para ACO y GA.*
 
@@ -497,7 +504,9 @@ En la tabla 2.4 se compara el desempeño final de ambos algoritmos evaluando cos
 
 *Fuente: Elaboración propia.*
 
-Las curvas del mejor costo encontrado por iteración/generación para cada algoritmo, sobre las mismas 47 ciudades. Como se puede observar, ACO converge más rápido y a un valor más bajo, mientras que GA mejora de forma más gradual y se estanca alrededor de la generación 270 sin alcanzar el nivel de ACO ni con el doble de iteraciones disponibles (400 vs 300).
+La figura muestra el mejor costo encontrado hasta cada iteración o generación, sobre las mismas 47 ciudades. ACO converge antes y a un valor más bajo (deja de mejorar hacia la iteración 130), mientras que GA mejora de forma más gradual y se estanca hacia la generación 275, a pesar de tener 100 generaciones más (400 frente a 300) y de evaluar casi cuatro veces más rutas.
+
+Estos resultados corresponden a una corrida por algoritmo (semilla 1983). Como ambos métodos son estocásticos, la diferencia observada es válida para esta ejecución y no permite, por sí sola, estimar la variabilidad entre semillas.
 
 **Figura 2.2.** *Mejor ruta obtenida mediante la colonia de hormigas (ACO) a través de las capitales peninsulares de España.*
 
@@ -505,7 +514,7 @@ Las curvas del mejor costo encontrado por iteración/generación para cada algor
 
 *Fuente: Elaboración propia.*
 
-En la anterior figura se muestra el recorrido cerrado sobre las 47 capitales graficado en el plano longitud–latitud, con el costo total. La ruta se ve razonablemente compacta y sin cruces entre regiones lejanas; los segmentos siguen principalmente capitales vecinas, lo que es consistente.
+La figura muestra el recorrido cerrado sobre las 47 capitales en el plano longitud–latitud. En general la ruta conecta capitales vecinas, aunque conserva al menos un cruce en el norte y algunos tramos largos (por ejemplo, Girona–Valencia, de 442 km), por lo que no hay garantía de que sea la ruta óptima.
 
 **Figura 2.3.** *Mejor ruta obtenida mediante el algoritmo genético (GA) a través de las capitales peninsulares de España.*
 
@@ -513,16 +522,101 @@ En la anterior figura se muestra el recorrido cerrado sobre las 47 capitales gra
 
 *Fuente: Elaboración propia.*
 
-En esta figura se observa la ruta óptima hallada por el algoritmo genético. A diferencia de la ruta de ACO, aquí se notan varios cruces de líneas; un segmento que se cruza a sí mismo casi siempre se puede acortar intercambiando el orden de visita. Esto respalda la idea de que al GA le falta para alcanzar al desempeño del ACO.
+En esta figura se observa la mejor ruta hallada por el algoritmo genético. A diferencia de la ruta de ACO, aquí se notan varios cruces de líneas; un segmento que se cruza a sí mismo casi siempre se puede acortar intercambiando el orden de visita. Esto es consistente con que el GA no haya alcanzado el desempeño del ACO.
 
-### Enlaces a los gifs
+### Estudio del valor de la hora
 
-- Gif de la evolución ACO
-- Gif de la evolución GA
+El valor de la hora es el parámetro que más pesa en la función de costo: con 20 EUR/h, el tiempo representa el 67 % del costo de la ruta de ACO. Como referencia, en el segundo trimestre de 2026 el coste laboral en España fue de **22,32 EUR por hora pagada** y de **26,18 EUR por hora efectiva** ([INE, 2026](https://www.ine.es/dyngs/Prensa/es/ETCL2T26.htm)). Son promedios de toda la economía y miden el costo para la empresa, no el salario de un vendedor, pero sirven para acotar el parámetro. Los 20 EUR/h usados quedan por debajo de ambos, así que son un valor conservador.
+
+Para medir la sensibilidad, recalculamos el costo de las dos rutas ya obtenidas con distintos valores de $$v_h$$.
+
+**Tabla 2.5.** *Sensibilidad del costo de las rutas obtenidas al valor de la hora.*
+
+| Valor de la hora (EUR/h) | Costo ruta ACO (EUR) | Peso del tiempo en ACO | Costo ruta GA (EUR) | Diferencia GA − ACO (EUR) |
+|---|---|---|---|---|
+| 10,00 | 1.655,51 | 50 % | 2.213,37 | 557,86 |
+| 15,00 | 2.073,51 | 60 % | 2.743,82 | 670,31 |
+| 20,00 (usado) | 2.491,51 | 67 % | 3.274,27 | 782,76 |
+| 22,32 (INE, hora pagada) | 2.685,46 | 69 % | 3.520,40 | 834,94 |
+| 26,18 (INE, hora efectiva) | 3.008,16 | 73 % | 3.929,91 | 921,75 |
+| 30,00 | 3.327,51 | 75 % | 4.335,17 | 1.007,66 |
+
+*Fuente: Elaboración propia. Rutas fijas (semilla 1983); no se volvió a optimizar para cada valor.*
+
+Cada euro adicional por hora encarece la ruta de ACO en 83,60 EUR y la de GA en 106,09 EUR. La ruta de ACO tiene menos horas y también menor costo de peajes más combustible, por lo que es la más barata de las dos para **cualquier** valor de la hora no negativo: la elección entre ellas no depende de este supuesto. Lo que sí podría cambiar al volver a optimizar con otro $$v_h$$ es el orden óptimo de visita.
+
+### Ruta para el vendedor
+
+**Recomendamos entregarle al vendedor la ruta encontrada por ACO**: es la de menor costo de las dos, con **2.491,51 EUR, 6.664,2 km, 83,6 horas de conducción y 61,46 EUR en peajes**. Sale de Madrid hacia Toledo y regresa a Madrid desde Guadalajara. Al ser un circuito cerrado, puede empezar en cualquier otra capital o recorrerlo en sentido contrario con el mismo costo.
+
+**Tabla 2.6.** *Ruta a seguir, tramo por tramo.*
+
+| # | Desde | Hasta | km | Horas | Peaje (EUR) | Costo (EUR) |
+|---:|---|---|---:|---:|---:|---:|
+| 1 | Madrid | Toledo | 74,3 | 1,04 | 0,00 | 29,25 |
+| 2 | Toledo | Ciudad Real | 122,7 | 1,70 | 0,00 | 47,96 |
+| 3 | Ciudad Real | Albacete | 215,0 | 2,43 | 0,00 | 73,06 |
+| 4 | Albacete | Murcia | 153,8 | 1,87 | 0,00 | 54,89 |
+| 5 | Murcia | Alicante | 89,2 | 1,16 | 0,00 | 33,35 |
+| 6 | Alicante | Almería | 276,5 | 3,03 | 0,00 | 92,05 |
+| 7 | Almería | Granada | 166,0 | 2,01 | 0,00 | 59,08 |
+| 8 | Granada | Jaén | 94,6 | 1,16 | 0,00 | 33,96 |
+| 9 | Jaén | Córdoba | 116,3 | 1,54 | 0,00 | 44,03 |
+| 10 | Córdoba | Málaga | 160,9 | 2,00 | 4,30 | 62,60 |
+| 11 | Málaga | Cádiz | 238,6 | 2,98 | 12,00 | 98,74 |
+| 12 | Cádiz | Sevilla | 122,8 | 1,53 | 0,00 | 44,57 |
+| 13 | Sevilla | Huelva | 91,1 | 1,08 | 0,00 | 31,96 |
+| 14 | Huelva | Badajoz | 234,4 | 3,18 | 0,00 | 90,26 |
+| 15 | Badajoz | Cáceres | 92,2 | 1,38 | 0,00 | 38,09 |
+| 16 | Cáceres | Salamanca | 201,4 | 2,35 | 0,00 | 69,91 |
+| 17 | Salamanca | Ávila | 112,5 | 1,36 | 0,00 | 40,00 |
+| 18 | Ávila | Segovia | 68,8 | 1,00 | 7,25 | 35,08 |
+| 19 | Segovia | Valladolid | 112,6 | 1,34 | 0,00 | 39,61 |
+| 20 | Valladolid | Palencia | 56,8 | 0,84 | 0,00 | 23,26 |
+| 21 | Palencia | Burgos | 92,4 | 1,15 | 0,00 | 33,51 |
+| 22 | Burgos | Vitoria-Gasteiz | 116,6 | 1,40 | 0,00 | 41,26 |
+| 23 | Vitoria-Gasteiz | Logroño | 63,2 | 1,12 | 0,00 | 29,59 |
+| 24 | Logroño | Pamplona | 85,2 | 1,06 | 0,00 | 30,89 |
+| 25 | Pamplona | San Sebastián | 83,1 | 1,10 | 2,65 | 34,10 |
+| 26 | San Sebastián | Bilbao | 100,6 | 1,28 | 15,36 | 52,40 |
+| 27 | Bilbao | Santander | 99,6 | 1,30 | 1,55 | 38,88 |
+| 28 | Santander | Oviedo | 198,0 | 2,28 | 0,00 | 68,12 |
+| 29 | Oviedo | A Coruña | 286,0 | 3,20 | 2,45 | 98,98 |
+| 30 | A Coruña | Lugo | 96,2 | 1,15 | 2,45 | 36,39 |
+| 31 | Lugo | Ourense | 89,2 | 1,12 | 0,00 | 32,55 |
+| 32 | Ourense | Pontevedra | 93,6 | 1,27 | 0,00 | 36,05 |
+| 33 | Pontevedra | Zamora | 351,2 | 4,38 | 0,00 | 127,55 |
+| 34 | Zamora | León | 142,1 | 1,72 | 0,00 | 50,56 |
+| 35 | León | Soria | 313,2 | 4,00 | 0,00 | 115,63 |
+| 36 | Soria | Zaragoza | 161,8 | 2,26 | 0,00 | 63,60 |
+| 37 | Zaragoza | Huesca | 74,8 | 1,09 | 0,00 | 30,31 |
+| 38 | Huesca | Lleida | 115,4 | 1,43 | 0,00 | 41,73 |
+| 39 | Lleida | Tarragona | 97,2 | 1,19 | 0,00 | 34,86 |
+| 40 | Tarragona | Barcelona | 96,8 | 1,31 | 13,45 | 50,66 |
+| 41 | Barcelona | Girona | 102,4 | 1,31 | 0,00 | 37,85 |
+| 42 | Girona | Valencia | 442,4 | 4,92 | 0,00 | 148,72 |
+| 43 | Valencia | Castellón de la Plana | 76,4 | 0,98 | 0,00 | 28,29 |
+| 44 | Castellón de la Plana | Teruel | 143,4 | 1,86 | 0,00 | 53,51 |
+| 45 | Teruel | Cuenca | 147,0 | 1,86 | 0,00 | 53,92 |
+| 46 | Cuenca | Guadalajara | 136,9 | 2,05 | 0,00 | 56,57 |
+| 47 | Guadalajara | Madrid | 59,0 | 0,83 | 0,00 | 23,31 |
+| | | **Total** | **6664,2** | **83,60** | **61,46** | **2491,51** |
+
+*Fuente: Elaboración propia a partir de la ejecución de ACO con semilla 1983 y las matrices del repositorio. Las horas son solo de conducción: no incluyen visitas, descansos ni noches de hotel.*
+
+### Animaciones de la Parte 2
+
+**Animación 2.1.** *Evolución de la mejor ruta encontrada por ACO*
+
+![Animación de la evolución de la mejor ruta encontrada por la colonia de hormigas.]({{ "/assets/images/evolucion_aco.gif" | relative_url }})
+
+**Animación 2.2.** *Evolución de la mejor ruta encontrada por GA*
+
+![Animación de la evolución de la mejor ruta encontrada por el algoritmo genético.]({{ "/assets/images/evolucion_ga.gif" | relative_url }})
 
 ### Enlace al repositorio Git
 
-<https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/tree/main/Parte2>
+<https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/tree/main/Trabajo_1/Parte2>
 
 ### Enlace al video
 
@@ -532,37 +626,47 @@ En esta figura se observa la ruta óptima hallada por el algoritmo genético. A 
 
 ## Uso de Inteligencia Artificial y Cacería de la Alucinación P2
 
-**Prompt**
+### Hallazgo 1: 37 capitales en lugar de 47
+
+**Prompt.**
 
 > Hola voy a realizar un trabajo de redes neuronales bioinspirados, te voy a compartir archivos de jupyter y pdfs del tema, aparte la rubruca del trabajo, necesito desarrllar unicamente la parte dos, explora que partes del material serian utiles y antes de generar codigo, exolicame como se haría y estructura, para ponernos de acuerdo.
 
-Empezó a hacer una lista con coordenadas pero por alguna razon empezó a hacerla con 37 capitales, no 47 y empezó a plantear una estructura que implementaba partes modulares redundantes.
+**Qué hizo la IA.** Empezó a construir los datos del problema con 37 ciudades, cuando el enunciado pide las 47 capitales peninsulares.
 
-**Prompt**
+**Evidencia.** El historial del repositorio conserva el archivo `matriz_peajes_37x37.csv`, subido en el commit [`bf7ba45`](https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/commit/bf7ba45) del 13 de octubre.
+
+**Corrección.** Los datos se rehicieron para las 47 capitales (commits [`b250ab0`](https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/commit/b250ab0) y [`0ec3f19`](https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/commit/0ec3f19)). La versión final usa matrices de 47 × 47.
+
+**Lección aprendida.** Los tamaños y conteos que da la IA se deben contrastar con el enunciado antes de construir nada encima; una revisión de la forma de la matriz toma segundos.
+
+### Hallazgo 2: fuentes oficiales que no contenían los datos
+
+**Prompt.**
 
 > Hola por favor dame paginas con la informacion de las coordenadas de las ciudades de españa, si son de sitios oficiales del gobierno, mucho mejor
 
-Mandó a sitios de datos abiertos del gobierno español pero dentro no había ninguna base de datos que en realidad contuviese lo que se necesitaba.
+**Qué hizo la IA.** Recomendó portales de datos abiertos del gobierno español como fuente de las coordenadas.
 
-**Prompt**
+**Evidencia.** Al entrar a los sitios sugeridos no encontramos ninguna base de datos con lo que se necesitaba. Por eso la fuente que terminó usándose es otra: [`get_data.py`](https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/blob/main/Trabajo_1/Parte2/get_data.py) obtiene las coordenadas de Nominatim.
 
-> Necesito los datos que se piden en el trabajo, con links asociados y fuentes reales, para mayor precision en la solucion del problema
+**Corrección.** Se reemplazó la fuente por la API de Nominatim (OpenStreetMap) y se guardó el resultado en [`coordenadas_47_ciudades.csv`](https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/blob/main/Trabajo_1/Parte2/coordenadas_47_ciudades.csv).
 
-Responde: 'No voy a darte un precio por litro inventado ni presentar un precio actual como si fuera el promedio de otra fecha. El valor definitivo debe salir de la descarga del MITECO y quedar acompañado de la fecha y del método de cálculo del promedio.'
+**Lección aprendida.** Que un sitio sea oficial y pertinente por su nombre no implica que tenga el dato. Antes de aceptar una fuente hay que abrirla y localizar el campo concreto que se va a usar.
 
-**Prompt:**
+### Hallazgo 3: una solución mucho más compleja de lo necesario
 
-> Volvi a empezar el pryecto, por ahora ya tengo los datos con los que se va a hacer el ejercicio, te voy a pasar los archivos, quiero que los leas, estos archivos no se van a tocar, ahora quiero que me digas que archivos se deben crear para continuar con el proyecto y dame una descripcion de que harian esos archivos, antes de generar codigo como tal lo estoy trabajando en vscode. recuerda que para el proceso de colonia de hormigas y el resto debe estar basado lo mas que se pueda en el material que te compartí antes
-
-Empezó a proponer tres archivos de validación, uno para si ya existían las tablas, otro para si sí había ahora sí las 47 capitales, imagino que por el reclamo anterior de que no habían 47 capitales y un archivo de experimentos que hacía barridos con los parámetros.
-
-**Prompt:**
+**Prompt.**
 
 > Vamos a trabajar las distancias con latitud y longitud cierto? quiero que tanto los tiempos de carretera como el costo de pasajes, sean hechos manualmente, osea yo relleno eso en un excel, despues lo transformo en .csv. Entonces ahora genera los codigos por favor. voy a usarlo en google colab. dame como debe ser la estructura del excel para que al transformarlo a csv sea compatible con el codigo.
 
-> Explicame paso a paso como lo abro desde colab por favor o Podrias hacer tu las tablas? basado los datos abiertos mas recientes que haya?
+**Qué hizo la IA.** Propuso archivos de validación separados y un módulo de barridos de parámetros, y entregó un paquete con más código del requerido, parte de él redundante y con una modularización desproporcionada para el tamaño del problema.
 
-En este punto lo que hizo fue generar un zip de todos los archivos que él creía que necesitaba. Me entregó un zip, supe que estaba mal porque había mucho código, alguno redundante y cosas que eran desproporcionadamente robustas pensando en hacer todo lo más modular que pudiese. Entonces también habían varios problemas en el tratamiento de datos.
+**Evidencia.** La versión que finalmente se ejecuta en [`Trabajo_1/Parte2`](https://github.com/jucifuenteso/Redes-neuronales-yalgoritmos-bioinspirados/tree/main/Trabajo_1/Parte2) no necesita esos archivos: se corre con `main.py` y cuatro módulos cortos (`costos.py`, `aco_tsp.py`, `ga_tsp.py` y `visualizacion.py`), además de `get_data.py` para descargar los datos.
+
+**Corrección.** Se descartó esa estructura y se dejó una función o clase por algoritmo, con los parámetros en `config.yaml`.
+
+**Lección aprendida.** Conviene acordar primero el alcance y la lista mínima de archivos, y revisar lo que entrega la IA por lo que sobra además de por lo que falta.
 
 ---
 
@@ -570,30 +674,44 @@ En este punto lo que hizo fue generar un zip de todos los archivos que él creí
 
 Clerc, M., y Kennedy, J. (2002). The particle swarm—Explosion, stability, and convergence in a multidimensional complex space. *IEEE Transactions on Evolutionary Computation, 6*(1), 58–73.
 
-shelman, L. J., y Schaffer, J. D. (1993). Real-coded genetic algorithms and interval-schemata. En L. D. Whitley (Ed.), *Foundations of genetic algorithms* (Vol. 2, pp. 187–202). Morgan Kaufmann.
+Demócrata. (2026a, 9 de octubre). *Precio gasolina hoy en España: la 95 y el diésel siguen estables este viernes 9 de octubre*. <https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/>
+
+Demócrata. (2026b, 30 de octubre). *Precio gasolina hoy, 30 de octubre de 2026: cuánto cuesta la gasolina 95 y el diésel*. <https://www.democrata.es/economia/precio-gasolina-hoy-30-octubre-2026/>
+
+Dorigo, M., Maniezzo, V., y Colorni, A. (1996). Ant system: Optimization by a colony of cooperating agents. *IEEE Transactions on Systems, Man, and Cybernetics, Part B (Cybernetics), 26*(1), 29–41. <https://doi.org/10.1109/3477.484436>
+
+Eshelman, L. J., y Schaffer, J. D. (1993). Real-coded genetic algorithms and interval-schemata. En L. D. Whitley (Ed.), *Foundations of genetic algorithms* (Vol. 2, pp. 187–202). Morgan Kaufmann.
 
 Griewank, A., y Walther, A. (2008). *Evaluating derivatives: Principles and techniques of algorithmic differentiation* (2.ª ed.). Society for Industrial and Applied Mathematics.
 
-Kok, S., y Sandrock, C. (2009). Locating and characterizing the stationary points of the extended Rosenbrock function. *Evolutionary Computation, 17*(3), 437–453.
-
-Ospina Arango, J. D., y Zapata Rincón, A. M. (2026b). *Optimización por enjambre de partículas (PSO)* [Diapositivas]. Universidad Nacional de Colombia, Facultad de Minas.
-
-Storn, R., y Price, K. (1997). Differential evolution – A simple and efficient heuristic for global optimization over continuous spaces. *Journal of Global Optimization, 11*(4), 341–359.
-
-GitHub - johnberroa/Ant-Colony-Optimization: A Python implementation of the Ant Colony Optimization algorithm for generating solutions to such problems as the Traveling Salesman Problem. (s. f.-b). GitHub. <https://github.com/johnberroa/Ant-Colony-Optimization>
-
-Dorigo, M., Maniezzo, V., & Colorni, A. (1996). Ant system: Optimization by a colony of cooperating agents. *IEEE Transactions on Systems, Man, and Cybernetics, Part B (Cybernetics), 26*(1), 29–41. <https://doi.org/10.1109/3477.484436>
-
-Gad, A. F. (2021). *PyGad: An intuitive genetic algorithm Python library*. arXiv. <https://arxiv.org/abs/2106.06158>
-
 HERE Technologies. (2026). *HERE Routing API* [Documentación de API]. <https://developer.here.com>
 
-Ospina Arango, J. D. (2026). *Ant_colony.ipynb: Ejemplo de problema del vendedor viajero con colonias de hormigas* [Material de clase no publicado]. Universidad Nacional de Colombia, Departamento de Ciencias de la Computación y de la Decisión.
+Instituto Nacional de Estadística [INE]. (2026, 17 de septiembre). *Encuesta trimestral de coste laboral (ETCL). Segundo trimestre 2026* [Nota de prensa]. <https://www.ine.es/dyngs/Prensa/es/ETCL2T26.htm>
 
-Ospina Arango, J. D. (2026). *Prep_Algoritmos_Evolutivos.ipynb: Introducción a los algoritmos evolutivos* [Material de clase no publicado]. Universidad Nacional de Colombia, Departamento de Ciencias de la Computación y de la Decisión.
+Kok, S., y Sandrock, C. (2009). Locating and characterizing the stationary points of the extended Rosenbrock function. *Evolutionary Computation, 17*(3), 437–453. <https://doi.org/10.1162/evco.2009.17.3.437>
+
+Mühlenbein, H., Schomisch, M., y Born, J. (1991). The parallel genetic algorithm as function optimizer. *Parallel Computing, 17*(6–7), 619–632. <https://doi.org/10.1016/S0167-8191(05)80052-3>
+
+OpenStreetMap contributors. (2026). *Nominatim* [Software de geocodificación]. <https://nominatim.openstreetmap.org>
 
 Ospina Arango, J. D. (2020). *Ant Colony Optimization* [Notas de clase manuscritas no publicadas]. Universidad Nacional de Colombia, Departamento de Ciencias de la Computación y de la Decisión.
 
+Ospina Arango, J. D. (2026a). *Ant_colony.ipynb: Ejemplo de problema del vendedor viajero con colonias de hormigas* [Material de clase no publicado]. Universidad Nacional de Colombia, Departamento de Ciencias de la Computación y de la Decisión.
+
+Ospina Arango, J. D. (2026b). *Prep_Algoritmos_Evolutivos.ipynb: Introducción a los algoritmos evolutivos* [Material de clase no publicado]. Universidad Nacional de Colombia, Departamento de Ciencias de la Computación y de la Decisión.
+
+Ospina Arango, J. D., y Zapata Rincón, A. M. (2026a). *Notas introductorias a la optimización numérica de funciones de valor real* [Notas de clase]. Universidad Nacional de Colombia, Facultad de Minas.
+
+Ospina Arango, J. D., y Zapata Rincón, A. M. (2026b). *Optimización por enjambre de partículas (PSO)* [Diapositivas]. Universidad Nacional de Colombia, Facultad de Minas.
+
 Project OSRM. (s. f.). *Open Source Routing Machine* [Software]. <https://project-osrm.org>
 
-OpenStreetMap contributors. (2026). *Nominatim* [Software de geocodificación]. <https://nominatim.openstreetmap.org>
+Rastrigin, L. A. (1974). *Sistemy ekstremal'nogo upravleniya* [Sistemas de control extremal]. Nauka.
+
+Rosenbrock, H. H. (1960). An automatic method for finding the greatest or least value of a function. *The Computer Journal, 3*(3), 175–184. <https://doi.org/10.1093/comjnl/3.3.175>
+
+Shang, Y.-W., y Qiu, Y.-H. (2006). A note on the extended Rosenbrock function. *Evolutionary Computation, 14*(1), 119–126. <https://doi.org/10.1162/evco.2006.14.1.119>
+
+Storn, R., y Price, K. (1997). Differential evolution – A simple and efficient heuristic for global optimization over continuous spaces. *Journal of Global Optimization, 11*(4), 341–359.
+
+ZePerfs. (s. f.). *Dacia Duster 1.3 TCe 130 CV: Ficha técnica y prestaciones*. <https://zeperfs.com/es/fiche9715-dacia-duster-ii-1-3-tce.htm>
