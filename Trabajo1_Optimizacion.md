@@ -449,7 +449,7 @@ Para construir la matriz de costos se usaron Nominatim (OpenStreetMap contributo
 |---|---|---|
 | Vehículo | Dacia Duster 1.3 TCe 130 CV 4x2 (2019–2024), gasolina | Vehículo de referencia para el consumo usado |
 | Consumo mixto $$\gamma$$ | 6,5 L/100 km | [Ficha técnica en ZePerfs](https://zeperfs.com/es/fiche9715-dacia-duster-ii-1-3-tce.htm) (ZePerfs, s. f.) |
-| Precio del combustible $$\rho_c$$ | 1,75 EUR/L (gasolina 95) | La media nacional fue de 1,785 EUR/L el 9 de octubre ([Demócrata, 2026a](https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/)) y de 1,731 EUR/L el 30 de octubre de 2026 ([Demócrata, 2026b](https://www.democrata.es/economia/precio-gasolina-hoy-30-octubre-2026/)) |
+| Precio del combustible $$\rho_c$$ | 1,75 EUR/L (gasolina 95) | La media nacional fue de 1,785 EUR/L el 9 de octubre ([Demócrata, 2026](https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/)); se redondeó a 1,75 EUR/L como valor de trabajo |
 | Valor de la hora $$v_h$$ | 20 EUR/h | Supuesto, contrastado con datos del INE (2026) en el estudio del valor de la hora |
 
 **Tabla 2.2.** *Hiperparámetros configurados para el algoritmo de Colonia de Hormigas (ACO).*
@@ -674,9 +674,7 @@ Cada euro adicional por hora encarece la ruta de ACO en 83,60 EUR y la de GA en 
 
 Clerc, M., y Kennedy, J. (2002). The particle swarm—Explosion, stability, and convergence in a multidimensional complex space. *IEEE Transactions on Evolutionary Computation, 6*(1), 58–73.
 
-Demócrata. (2026a, 9 de octubre). *Precio gasolina hoy en España: la 95 y el diésel siguen estables este viernes 9 de octubre*. <https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/>
-
-Demócrata. (2026b, 30 de octubre). *Precio gasolina hoy, 30 de octubre de 2026: cuánto cuesta la gasolina 95 y el diésel*. <https://www.democrata.es/economia/precio-gasolina-hoy-30-octubre-2026/>
+Demócrata. (2026, 9 de octubre). *Precio gasolina hoy en España: la 95 y el diésel siguen estables este viernes 9 de octubre*. <https://www.democrata.es/economia/precio-gasolina-hoy-9-octubre-2026/>
 
 Dorigo, M., Maniezzo, V., y Colorni, A. (1996). Ant system: Optimization by a colony of cooperating agents. *IEEE Transactions on Systems, Man, and Cybernetics, Part B (Cybernetics), 26*(1), 29–41. <https://doi.org/10.1109/3477.484436>
 
